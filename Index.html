@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMIDAS RAPIDAS Y ASADOS AMOR DE DIOS</title>
+    <link rel="stylesheet" href="Estilos.css">
+</head>
+<body>
+    <!-- Sección de Bienvenida -->
+    <header class="hero-section">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1 class="restaurant-name" id="restaurantName">El Buen Sabor Comidas Rapidas Amor de DIOS </h1>
+            <p class="slogan">"El que come mi pan, vivirá para siempre" - Juan 6:58</p>
+            <p class="subtitle">Comida hecha con amor y bendición</p>
+            <div class="scroll-indicator">
+                <span>Desliza para ver nuestro menú</span>
+                <div class="arrow-down">↓</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación de Categorías -->
+    <nav class="category-nav" id="categoryNav">
+        <div class="container">
+            <button class="category-btn active" data-category="all">Todos</button>
+            <button class="category-btn" data-category="entradas">Asados</button>
+            <button class="category-btn" data-category="platos-fuertes">Picadas </button>
+            <button class="category-btn" data-category="bebidas">Bebidas</button>
+            <button class="category-btn" data-category="postres">Hambuerguesas</button>
+            <button class="category-btn" data-category="postres">Perros calientes</button>
+            <button class="category-btn" data-category="postres">Salchipapa</button>
+        </div>
+    </nav>
+
+    <!-- Sección del Menú -->
+    <main class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Nuestro Menú</h2>
+            
+            <!-- Grid de Productos -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente desde JavaScript -->
+            </div>
+
+            <!-- Botón para agregar productos (solo para demo/admin) -->
+            <div class="admin-section">
+                <button class="btn-add-product" id="btnAddProduct">
+                    + Agregar Producto
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Ver Detalles del Producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <h2 id="modalName"></h2>
+                <p class="modal-category" id="modalCategory"></p>
+                <p class="modal-description" id="modalDescription"></p>
+                <p class="modal-price" id="modalPrice"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Producto -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content form-modal">
+            <span class="close-modal" id="closeAddModal">&times;</span>
+            <h2>Agregar Nuevo Producto</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Categoría</label>
+                    <select id="productCategory" required>
+                        <option value="picadas">Picadas</option>
+                        <option value="asados">Asados</option>
+                        <option value="bebidas">Bebidas</option>
+                        <option value="perros calientes">Perros Calientes</option>
+                        <option value="hambuerguesas">Hamburguesas</option>
+                        <option value="salchipapa">Salchipapa</option>
+                    </select>
+                </div>
+
+               <div class="form-group">
+                    <label for="productDescription">Descripción</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Precio ($)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+    <label for="productImage">Imagen del Producto</label>
+    <input type="file" id="productImage" accept="image/*" required>
+    <small>Formatos aceptados: JPG, PNG, GIF, WEBP</small>
+    <div class="image-preview" id="imagePreview">
+        <img id="previewImg" src="" alt="Vista previa" style="display: none;">
+    </div>
+</div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Guardar Producto</button>
+                    <button type="button" class="btn-cancel" id="btnCancelForm">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>"Da gracias en todo, porque esta es la voluntad de Dios" - 1 Tesalonicenses 5:18</p>
+            <p class="footer-copy">&copy; 2025 El Buen Sabor. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
